@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+
+    <!-- Bootstrap CSS -->
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> 
+
+     <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .upload-box {
+            border: 2px dashed #ccc;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            background: #fff;
+        }
+        .gallery img {
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+    </style> 
+</head>
+<body>
+ <div class="container py-5">
+
+    <h2 class="text-center mb-4">📸 Image Upload & Gallery</h2>
+    <div class="upload-box mb-5 bg-info">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="photo" id="imageInput" class="form-control mb-3" accept="image/*" required>
+            <button type="submit" value="Upload" class="btn btn-primary">Upload Image</button>
+        </form>
+    </div>
+
+   
+    <div class="row gallery">
+        {% for img in images %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+                <img src="{{ img.photo.url }}" class="card-img-top">
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
